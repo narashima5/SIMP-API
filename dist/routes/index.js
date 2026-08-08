@@ -1,0 +1,25 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authRoutes_js_1 = __importDefault(require("./authRoutes.js"));
+const studentRoutes_js_1 = __importDefault(require("./studentRoutes.js"));
+const coordinatorRoutes_js_1 = __importDefault(require("./coordinatorRoutes.js"));
+const organizationRoutes_js_1 = __importDefault(require("./organizationRoutes.js"));
+const adminRoutes_js_1 = __importDefault(require("./adminRoutes.js"));
+const internshipRoutes_js_1 = __importDefault(require("./internshipRoutes.js"));
+const uploadRoutes_js_1 = __importDefault(require("./uploadRoutes.js"));
+const notificationRoutes_js_1 = __importDefault(require("./notificationRoutes.js"));
+const router = (0, express_1.Router)();
+router.use('/auth', authRoutes_js_1.default);
+router.use('/students', studentRoutes_js_1.default);
+router.use('/coordinator', coordinatorRoutes_js_1.default);
+router.use('/faculty', coordinatorRoutes_js_1.default);
+router.use('/org', organizationRoutes_js_1.default);
+router.use('/admin', adminRoutes_js_1.default);
+router.use('/internships', internshipRoutes_js_1.default);
+router.use('/upload', uploadRoutes_js_1.default);
+router.use('/notifications', notificationRoutes_js_1.default);
+exports.default = router;

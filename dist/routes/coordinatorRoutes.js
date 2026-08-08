@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const coordinatorController_js_1 = require("../controllers/coordinatorController.js");
+const authMiddleware_js_1 = require("../middleware/authMiddleware.js");
+const roleMiddleware_js_1 = require("../middleware/roleMiddleware.js");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_js_1.protect);
+router.use((0, roleMiddleware_js_1.authorize)('coordinator'));
+router.get('/dashboard', coordinatorController_js_1.getDashboard);
+router.get('/applications', coordinatorController_js_1.getApplications);
+router.put('/application/:id/approve', coordinatorController_js_1.approveApplication);
+router.put('/application/:id/reject', coordinatorController_js_1.rejectApplication);
+router.get('/reports', coordinatorController_js_1.getReports);
+router.post('/evaluation', coordinatorController_js_1.submitEvaluation);
+exports.default = router;

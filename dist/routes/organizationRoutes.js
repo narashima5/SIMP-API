@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const organizationController_js_1 = require("../controllers/organizationController.js");
+const authMiddleware_js_1 = require("../middleware/authMiddleware.js");
+const roleMiddleware_js_1 = require("../middleware/roleMiddleware.js");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_js_1.protect);
+router.use((0, roleMiddleware_js_1.authorize)('organization'));
+router.get('/dashboard', organizationController_js_1.getDashboardStats);
+router.get('/internships', organizationController_js_1.getMyInternships);
+router.post('/internships', organizationController_js_1.createInternship);
+router.put('/internships/:id', organizationController_js_1.editInternship);
+router.delete('/internships/:id', organizationController_js_1.deleteInternship);
+router.get('/applicants', organizationController_js_1.getApplicants);
+router.put('/applications/:id/select', organizationController_js_1.selectCandidate);
+router.post('/feedback', organizationController_js_1.submitFeedback);
+exports.default = router;
